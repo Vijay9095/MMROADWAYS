@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>MM Roadways 🤝 Asset Tracker</title>
+<style>
+  body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    display: flex;
+    flex-direction: row;
+    height: 100vh;
+    background: #f4f4f4;
+  }
+
+  /* Sidebar */
+  .sidebar {
+    width: 250px;
+    background-color: #1a237e;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding-top: 20px;
+    box-shadow: 2px 0 8px rgba(0,0,0,0.2);
+    transition: all 0.3s ease;
+  }
+
+  .sidebar-content {
+    flex-grow: 1;
+  }
+
+  .sidebar h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 20px;
+  }
+
+  .sidebar a {
+    color: white;
+    text-decoration: none;
+    padding: 14px 20px;
+    display: block;
+    font-size: 16px;
+    transition: background 0.3s;
+    cursor: pointer;
+  }
+
+  .sidebar a:hover, .sidebar a.active {
+    background-color: #3949ab;
+  }
+
+  .footer {
+    text-align: center;
+    padding: 15px;
+    font-size: 14px;
+    background: #0d133d;
+    color: #bdbdbd;
+    border-top: 1px solid #2c387e;
+  }
+
+  /* Main Area */
+  .main {
+    flex: 1;
+    padding: 20px;
+    text-align: center;
+  }
+
+  h1 {
+    color: #1a237e;
+    margin-bottom: 15px;
+  }
+
+  p {
+    color: #444;
+    font-size: 16px;
+    margin-bottom: 20px;
+  }
+
+  iframe {
+    width: 100%;
+    height: calc(100vh - 80px);
+    border: none;
+  }
+
+  /* Responsive adjustments */
+  @media (max-width: 768px) {
+    body {
+      flex-direction: column;
+    }
+
+    .sidebar {
+      width: 100%;
+      flex-direction: row;
+      overflow-x: auto;
+      padding: 0;
+      box-shadow: none;
+    }
+
+    .sidebar-content {
+      display: flex;
+      flex-direction: row;
+    }
+
+    .sidebar h2 {
+      display: none;
+    }
+
+    .sidebar a {
+      flex: 1;
+      text-align: center;
+      padding: 10px;
+      font-size: 14px;
+    }
+
+    .footer {
+      display: none;
+    }
+
+    .main {
+      padding: 10px;
+    }
+
+    iframe {
+      height: 70vh;
+    }
+  }
+
+  /* Very small devices */
+  @media (max-width: 480px) {
+    iframe {
+      height: 60vh;
+    }
+
+    .sidebar a {
+      font-size: 12px;
+      padding: 8px;
+    }
+  }
+</style>
+</head>
+<body>
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <div class="sidebar-content">
+      <h2>MM Modules</h2>
+      <a onclick="loadModule('MM Checklist Entry.html')">🧰 MM Checklist Entry</a>
+      <a onclick="loadModule('MM Checklist Report.html')">📊 MM Checklist Report</a>
+    </div>
+    <div class="footer">
+      Developed by <strong>Vigneshwaran</strong>
+    </div>
+  </div>
+
+  <!-- Main Page Display -->
+  <div class="main">
+    <h1>MM Roadways 🤝 Asset Tracker</h1>
+    <p>Select a module on the left to view it here.</p>
+    <iframe id="contentFrame" src=""></iframe>
+  </div>
+
+  <script>
+    function loadModule(page) {
+      document.getElementById('contentFrame').src = page;
+      document.querySelectorAll('.sidebar a').forEach(link => link.classList.remove('active'));
+      event.target.classList.add('active');
+    }
+  </script>
+</body>
+</html>
